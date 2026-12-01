@@ -144,12 +144,16 @@
   // =========================================================================
   // Load Games Catalog & Render Shelf
   // =========================================================================
-  async function loadGamesCatalog() {
+  async function loadGamesCatalog(attempt = 1) {
     try {
-      const res = await fetch('./games.json', { cache: 'no-cache' });
+      const res = await fetch(`./games.json?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.games = await res.json();
     } catch (err) {
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, 400 * attempt));
+        return loadGamesCatalog(attempt + 1);
+      }
       console.error('Failed to load games.json:', err);
       state.games = [];
       els.cartridgeGrid.innerHTML = `
@@ -790,5 +794,9 @@
   }
 
   // Boot!
-  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
