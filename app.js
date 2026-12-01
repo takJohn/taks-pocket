@@ -689,7 +689,15 @@
       btnEl.addEventListener('pointerup', release);
       btnEl.addEventListener('pointercancel', release);
       btnEl.addEventListener('lostpointercapture', release);
+      btnEl.addEventListener('contextmenu', (e) => e.preventDefault());
+      btnEl.addEventListener('selectstart', (e) => e.preventDefault());
     });
+
+    const handheldShell = document.getElementById('handheld-shell');
+    if (handheldShell) {
+      handheldShell.addEventListener('contextmenu', (e) => e.preventDefault());
+      handheldShell.addEventListener('selectstart', (e) => e.preventDefault());
+    }
 
     // Also mirror keyboard presses when parent window has focus
     const KEY_TO_GB = {
