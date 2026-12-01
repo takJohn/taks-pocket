@@ -4,8 +4,8 @@
     "title": "CHROMIX",
     "tagline": "Paint bold loops to claim 75% of the arena—and slice rival trails for KOs.",
     "year": "2026",
-    "genre": "Arcade",
-    "tags": ["Arcade", "Action", "Territory"],
+    "genre": "Territory",
+    "tags": ["Territory", "Arcade", "Action"],
     "shell": "volt",
     "cover": "./covers/chromix-cover.jpg",
     "screenshots": [
@@ -49,9 +49,9 @@
     "title": "CHROMASHIFT",
     "tagline": "Phase-shift colors mid-run to survive a high-speed neon gauntlet.",
     "year": "2026",
-    "genre": "Arcade",
+    "genre": "Runner",
     "status": "In Development",
-    "tags": ["Arcade", "Endless Runner", "Platformer"],
+    "tags": ["Runner", "Arcade", "Platformer"],
     "shell": "wave",
     "cover": "./covers/chromashift-cover.jpg",
     "screenshots": [
