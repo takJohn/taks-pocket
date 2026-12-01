@@ -1,0 +1,71 @@
+[
+  {
+    "id": "chromix",
+    "title": "CHROMIX",
+    "tagline": "Paint bold loops to claim 75% of the arena—and slice rival trails for KOs.",
+    "year": "2026",
+    "genre": "Arcade",
+    "tags": ["Arcade", "Action", "Territory"],
+    "shell": "volt",
+    "cover": "./covers/chromix-cover.jpg",
+    "screenshots": [
+      "./screenshots/chromix-1.png",
+      "./screenshots/chromix-2.png"
+    ],
+    "rom": "./roms/chromix.gbc",
+    "description": "Claim the arena one bold loop at a time! Venture out from your zone to paint a trail, close the loop to capture territory, and reach 75% to clear the stage. Slice across three distinct AI rivals for KOs, fire your Turbo Boost to escape danger, and chase high scores at 60 FPS with a 4-channel chiptune soundtrack—built for Game Boy Color and ModRetro Chromatic.",
+    "notes": "",
+    "controls": [
+      { "button": "D-Pad", "action": "Steer Painter" },
+      { "button": "A", "action": "Turbo Boost (Hold)" },
+      { "button": "START", "action": "Start / Pause & Music" }
+    ]
+  },
+  {
+    "id": "good-apple",
+    "title": "GOOD APPLE",
+    "tagline": "Dash for golden apples, dodge rotten drops, and stomp sneaky orchard moles.",
+    "year": "2026",
+    "genre": "Arcade",
+    "tags": ["Arcade", "Action"],
+    "shell": "inferno",
+    "cover": "./covers/good-apple-cover.jpg",
+    "screenshots": [
+      "./screenshots/good-apple-1.png",
+      "./screenshots/good-apple-2.png"
+    ],
+    "rom": "./roms/good-apple.gbc",
+    "description": "Catch ripe and golden apples falling from the orchard canopy while dodging rotten drops! Dash across lanes, hop to stomp sneaky moles, and chase a new high score as the sky shifts from morning to starry night.",
+    "notes": "",
+    "controls": [
+      { "button": "D-Pad", "action": "Run Left / Right" },
+      { "button": "A", "action": "Hop & Stomp Moles" },
+      { "button": "B", "action": "Speed Dash" },
+      { "button": "START", "action": "Pause / Resume" }
+    ]
+  },
+  {
+    "id": "chromashift",
+    "title": "CHROMASHIFT",
+    "tagline": "Phase-shift colors mid-run to survive a high-speed neon gauntlet.",
+    "year": "2026",
+    "genre": "Arcade",
+    "status": "In Development",
+    "tags": ["Arcade", "Endless Runner", "Platformer"],
+    "shell": "wave",
+    "cover": "./covers/chromashift-cover.jpg",
+    "screenshots": [
+      "./screenshots/chromashift-1.png",
+      "./screenshots/chromashift-2.png"
+    ],
+    "rom": "./roms/chroma-shift.gbc",
+    "description": "Sprint across a glowing parallax skyline and shift phases between Crimson and Cyan on the fly! Match your color to stay on solid ground, phase through hazards, collect orbs, and survive six escalating speed tiers.",
+    "notes": "Currently in active development — features, pacing, and visuals may evolve in upcoming builds.",
+    "controls": [
+      { "button": "A", "action": "Jump (Hold for Higher)" },
+      { "button": "B", "action": "Shift Phase (Crimson / Cyan)" },
+      { "button": "START", "action": "Start / Pause" },
+      { "button": "SELECT", "action": "Cycle Audio (All / SFX / Mute)" }
+    ]
+  }
+]

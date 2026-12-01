@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tak's Pocket — EmulatorJS Frame</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0d120e;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+
+  <script>
+    (function () {
+      // Keep the last WebGL frame in the drawing buffer so EmulatorJS screenshots are never black
+      const origGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+          attrs = Object.assign({}, attrs, { preserveDrawingBuffer: true });
+        }
+        return origGetContext.call(this, type, attrs);
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const romUrl = params.get('rom');
+      const gameName = params.get('name') || "Tak's Pocket";
+      const accentColor = params.get('color') || '#f5d800';
+
+      if (!romUrl) {
+        document.getElementById('game').innerHTML =
+          '<div style="color:#e8f5e9;display:flex;align-items:center;justify-content:center;height:100%;font-family:monospace;font-size:13px;">No ROM specified.</div>';
+        return;
+      }
+
+      // EmulatorJS Configuration (Gambatte core for Game Boy / Game Boy Color)
+      window.EJS_player = '#game';
+      window.EJS_core = 'gb';
+      window.EJS_gameName = gameName;
+      window.EJS_gameUrl = romUrl;
+      window.EJS_color = accentColor;
+      window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+      window.EJS_startOnLoaded = true;
+      window.EJS_AdUrl = '';
+      window.EJS_defaultOptions = {
+        gambatte_gbc_color_correction: 'disabled',
+      };
+
+      // Notify parent when EmulatorJS finishes booting the game
+      window.EJS_onGameStart = function () {
+        window.parent.postMessage({ type: 'ejs-ready' }, '*');
+      };
+
+      // Bridge tactile ModRetro shell button presses into EmulatorJS RetroPad
+      // RetroPad indices: 0=B, 2=SELECT, 3=START, 4=UP, 5=DOWN, 6=LEFT, 7=RIGHT, 8=A
+      const RETROPAD_MAP = {
+        B: 0,
+        SELECT: 2,
+        START: 3,
+        UP: 4,
+        DOWN: 5,
+        LEFT: 6,
+        RIGHT: 7,
+        A: 8,
+      };
+
+      window.addEventListener('message', function (event) {
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object') return;
+
+        if (msg.type === 'gb-input') {
+          const idx = RETROPAD_MAP[msg.button];
+          if (idx !== undefined && window.EJS_emulator && window.EJS_emulator.gameManager) {
+            try {
+              window.EJS_emulator.gameManager.simulateInput(0, idx, msg.pressed ? 1 : 0);
+            } catch (_) {
+              // Ignore if core not fully ready yet
+            }
+          }
+        } else if (msg.type === 'ejs-focus') {
+          window.focus();
+        }
+      });
+
+      // Forward keyboard presses to parent so the ModRetro shell buttons visually depress
+      const KEY_TO_GB = {
+        ArrowUp: 'UP',
+        ArrowDown: 'DOWN',
+        ArrowLeft: 'LEFT',
+        ArrowRight: 'RIGHT',
+        KeyX: 'A',
+        KeyZ: 'B',
+        Enter: 'START',
+        ShiftLeft: 'SELECT',
+        ShiftRight: 'SELECT',
+      };
+
+      window.addEventListener('keydown', function (e) {
+        const btn = KEY_TO_GB[e.code];
+        if (btn && !e.repeat) {
+          window.parent.postMessage({ type: 'gb-key-state', button: btn, pressed: true }, '*');
+        }
+      }, true);
+
+      window.addEventListener('keyup', function (e) {
+        const btn = KEY_TO_GB[e.code];
+        if (btn) {
+          window.parent.postMessage({ type: 'gb-key-state', button: btn, pressed: false }, '*');
+        }
+      }, true);
+
+      window.addEventListener('blur', function () {
+        window.parent.postMessage({ type: 'gb-key-reset' }, '*');
+      });
+
+      // Inject EmulatorJS stable CDN loader
+      const script = document.createElement('script');
+      script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+      script.onerror = function () {
+        window.parent.postMessage({ type: 'ejs-error', message: 'Failed to load EmulatorJS from CDN.' }, '*');
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

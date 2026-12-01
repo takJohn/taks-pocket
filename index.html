@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tak's Pocket — ModRetro &amp; Game Boy Color Collection</title>
+  <meta name="description" content="Play Tak's custom-made Game Boy Color homebrew games built for ModRetro Chromatic right in your browser, or download the .gbc ROMs for your own hardware." />
+  <meta property="og:title" content="Tak's Pocket — ModRetro & Game Boy Color Collection" />
+  <meta property="og:description" content="Play custom Game Boy Color homebrew games in your browser or download the .gbc ROMs for ModRetro Chromatic and original GBC hardware." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./covers/chromix-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 44'%3E%3Cpath d='M5 2H27C28.7 2 30 3.3 30 5V33C30 38 26 42 21 42H5C3.3 42 2 40.7 2 39V5C2 3.3 3.3 2 5 2Z' fill='%23f5d800' stroke='%231b1d24' stroke-width='2.5'/%3E%3Crect x='5.5' y='6' width='21' height='17' rx='3' fill='%23171920'/%3E%3Crect x='8' y='8.5' width='16' height='12' rx='1.2' fill='%237be0a8'/%3E%3Ccircle cx='22.5' cy='31.5' r='2.3' fill='%231b1d24'/%3E%3Ccircle cx='25.5' cy='28.5' r='2.3' fill='%231b1d24'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-shell="volt">
+  <!-- Decorative subtle grid backdrop -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#shelf" class="brand" id="brand-home">
+        <span class="brand-gb-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 44" width="30" height="41" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Handheld Shell (inherits active ModRetro colorway) -->
+            <path d="M5 2H27C28.6569 2 30 3.34315 30 5V33C30 37.9706 25.9706 42 21 42H5C3.34315 42 2 40.6569 2 39V5C2 3.34315 3.34315 2 5 2Z" fill="var(--shell-bg)" stroke="#1b1d24" stroke-width="2.5"/>
+            <!-- Dark Screen Bezel -->
+            <rect x="5.5" y="6" width="21" height="17" rx="3" fill="#171920"/>
+            <!-- Mini LCD Screen (centered) -->
+            <rect x="8" y="8.5" width="16" height="12" rx="1.2" fill="#7be0a8"/>
+            <!-- D-Pad -->
+            <rect class="gb-btn-fill" x="6" y="29" width="8.5" height="2.8" rx="0.8"/>
+            <rect class="gb-btn-fill" x="8.85" y="26.15" width="2.8" height="8.5" rx="0.8"/>
+            <!-- A & B Buttons -->
+            <circle class="gb-btn-fill" cx="24.5" cy="28.5" r="2.2"/>
+            <circle class="gb-btn-fill" cx="19.5" cy="31.5" r="2.2"/>
+            <!-- Start / Select -->
+            <rect class="gb-btn-fill" x="12" y="37" width="3.4" height="1.5" rx="0.75" transform="rotate(-18 12 37)" opacity="0.65"/>
+            <rect class="gb-btn-fill" x="16.8" y="37" width="3.4" height="1.5" rx="0.75" transform="rotate(-18 16.8 37)" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">TAK'S POCKET</span>
+          <span class="brand-sub">MODRETRO &bull; GBC HOMEBREW</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="shell-picker" role="group" aria-label="Handheld shell colorway">
+          <span class="shell-picker-label">Shell:</span>
+          <button class="shell-swatch" data-shell="volt" title="Volt Yellow" aria-label="Volt Yellow"></button>
+          <button class="shell-swatch" data-shell="inferno" title="Inferno Red" aria-label="Inferno Red"></button>
+          <button class="shell-swatch" data-shell="wave" title="Wave Teal" aria-label="Wave Teal"></button>
+          <button class="shell-swatch" data-shell="bubblegum" title="Bubblegum Pink" aria-label="Bubblegum Pink"></button>
+          <button class="shell-swatch" data-shell="leaf" title="Leaf Green" aria-label="Leaf Green"></button>
+          <button class="shell-swatch" data-shell="midnight" title="Midnight Black" aria-label="Midnight Black"></button>
+        </div>
+
+        <label class="btn btn-secondary upload-btn" for="local-rom-input" title="Load any local .gb or .gbc ROM from your computer">
+          <span>&#9654; Load .GBC</span>
+          <input type="file" id="local-rom-input" accept=".gb,.gbc" hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== SHELF / GALLERY VIEW ==================== -->
+    <section id="shelf-view" class="shelf-view">
+      <div class="hero-banner">
+        <div class="hero-copy">
+          <span class="hero-pill">PLAY IN-BROWSER &bull; DOWNLOAD ROM FOR HANDHELD</span>
+          <h1>Pick a cartridge &amp; play.</h1>
+          <p>
+            Every game below is a real <strong>.gbc ROM</strong> compatible with the <strong>ModRetro Chromatic</strong> and the original <strong>Game Boy Color</strong>.
+            Click any cartridge to play right here in your browser, or download the ROM to play on your own hardware.
+            Titles marked <strong>In Development</strong> are playable work-in-progress builds that are actively being updated.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="shelf-toolbar" id="genre-filters" role="tablist" aria-label="Filter games by genre">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Cartridge Cover Grid -->
+      <div class="cartridge-grid" id="cartridge-grid" aria-live="polite">
+        <!-- Game cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== EMULATOR PLAYER VIEW ==================== -->
+    <section id="player-view" class="player-view hidden" aria-hidden="true">
+      <div class="player-topbar">
+        <button class="btn btn-ghost" id="btn-back-shelf">
+          &larr; Back to Cartridge Shelf
+        </button>
+
+        <div class="cart-switcher" id="cart-switcher">
+          <button class="btn btn-tool" id="btn-prev-cart" title="Previous Cartridge" aria-label="Previous Cartridge">&#8249;</button>
+          <select class="cart-select" id="cart-select" aria-label="Switch Cartridge"></select>
+          <button class="btn btn-tool" id="btn-next-cart" title="Next Cartridge" aria-label="Next Cartridge">&#8250;</button>
+        </div>
+
+        <div class="player-quick-tools">
+          <button class="btn btn-tool" id="btn-share" title="Copy Direct Link to This Game">
+            &#128279; Share
+          </button>
+          <button class="btn btn-tool" id="btn-reset" title="Restart Cartridge">
+            &#8635; Reset
+          </button>
+          <button class="btn btn-tool active" id="btn-lcd-grid" title="Toggle ModRetro Pixel Grid">
+            &#9638; LCD Grid
+          </button>
+          <button class="btn btn-tool" id="btn-fullscreen" title="Fullscreen Screen">
+            &#x26F6; Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <div class="player-stage">
+        <!-- LEFT: Cartridge Info, Description & ROM Download -->
+        <aside class="booklet-column booklet-left" id="booklet-left">
+          <div class="booklet-card">
+            <div class="booklet-header">
+              <img id="detail-cover" class="detail-cover" src="" alt="Game cover art" />
+              <div class="booklet-title-block">
+                <div class="detail-badges">
+                  <span class="badge badge-genre" id="detail-genre">Arcade</span>
+                  <span class="badge badge-year" id="detail-year">2026</span>
+                  <span class="badge badge-status hidden" id="detail-status">In Development</span>
+                </div>
+                <h2 id="detail-title">Game Title</h2>
+                <p class="detail-tagline" id="detail-tagline">Game tagline</p>
+              </div>
+            </div>
+
+            <div class="booklet-section">
+              <h3>About This Cartridge</h3>
+              <p id="detail-description" class="detail-description"></p>
+              <p id="detail-notes" class="detail-notes hidden"></p>
+              <div id="detail-tags" class="detail-tags hidden"></div>
+            </div>
+
+            <div class="booklet-section hidden" id="detail-screenshots-section">
+              <h3>Gameplay Snapshots</h3>
+              <div class="booklet-screenshots" id="detail-screenshots"></div>
+            </div>
+
+            <div class="booklet-footer">
+              <a id="btn-download-rom" class="btn btn-primary" href="#" download>
+                &#8681; Download .GBC ROM
+              </a>
+              <p class="rom-hw-hint">
+                Works on EverDrive GB, EZ-Flash Jr., ModRetro Chromatic &amp; GBC emulators.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER: ModRetro Chromatic-inspired Handheld Console -->
+        <div class="handheld-column">
+          <div class="handheld-shell" id="handheld-shell">
+            <!-- Top Cartridge Slot Ridge -->
+            <div class="shell-top-ridge">
+              <span class="cart-badge-inserted" id="inserted-cart-label">CARTRIDGE LOADED</span>
+              <span class="speaker-dots" aria-hidden="true"></span>
+            </div>
+
+            <!-- Screen Bezel -->
+            <div class="screen-bezel">
+              <div class="bezel-header">
+                <div class="power-indicator">
+                  <span class="power-led" id="power-led"></span>
+                  <span class="power-text">POWER</span>
+                </div>
+                <span class="bezel-brand">CHROMATIC &bull; COLOR</span>
+              </div>
+
+              <div class="lcd-frame" id="lcd-frame">
+                <iframe
+                  id="emulator-frame"
+                  title="Game Boy Color Emulator"
+                  allow="autoplay; gamepad; fullscreen"
+                  allowfullscreen
+                ></iframe>
+                <div class="lcd-pixel-grid" id="lcd-pixel-grid" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Tactile Controls Deck (works with Touch, Mouse, AND highlights on Keyboard!) -->
+            <div class="controls-deck">
+              <!-- D-Pad -->
+              <div class="dpad" role="group" aria-label="Directional Pad">
+                <button class="dpad-btn dpad-up" data-gb-btn="UP" aria-label="Up"><span>&#9650;</span></button>
+                <button class="dpad-btn dpad-left" data-gb-btn="LEFT" aria-label="Left"><span>&#9664;</span></button>
+                <div class="dpad-center" aria-hidden="true"></div>
+                <button class="dpad-btn dpad-right" data-gb-btn="RIGHT" aria-label="Right"><span>&#9654;</span></button>
+                <button class="dpad-btn dpad-down" data-gb-btn="DOWN" aria-label="Down"><span>&#9660;</span></button>
+              </div>
+
+              <!-- A & B Buttons -->
+              <div class="ab-cluster" role="group" aria-label="Action Buttons">
+                <div class="ab-btn-wrap ab-b-wrap">
+                  <button class="round-btn" data-gb-btn="B" aria-label="B Button">B</button>
+                  <span class="btn-subkey">Z</span>
+                </div>
+                <div class="ab-btn-wrap ab-a-wrap">
+                  <button class="round-btn" data-gb-btn="A" aria-label="A Button">A</button>
+                  <span class="btn-subkey">X</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Select & Start Pills -->
+            <div class="meta-buttons" role="group" aria-label="Select and Start Buttons">
+              <div class="pill-wrap">
+                <button class="pill-btn" data-gb-btn="SELECT" aria-label="Select"></button>
+                <span class="pill-label">SELECT</span>
+              </div>
+              <div class="pill-wrap">
+                <button class="pill-btn" data-gb-btn="START" aria-label="Start"></button>
+                <span class="pill-label">START</span>
+              </div>
+            </div>
+
+            <!-- Speaker Grille -->
+            <div class="speaker-grille" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- RIGHT: Game Controls & Keyboard / Gamepad Mapping -->
+        <aside class="booklet-column booklet-right">
+          <div class="booklet-card">
+            <div class="booklet-section" id="detail-controls-section">
+              <h3>Game Controls</h3>
+              <ul class="controls-list" id="detail-controls">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+
+            <div class="booklet-section keyboard-legend">
+              <h3>Keyboard &amp; Gamepad Mapping</h3>
+              <div class="key-grid">
+                <div class="key-item"><kbd>&uarr; &darr; &larr; &rarr;</kbd><span>D-Pad</span></div>
+                <div class="key-item"><kbd>X</kbd><span>A Button</span></div>
+                <div class="key-item"><kbd>Z</kbd><span>B Button</span></div>
+                <div class="key-item"><kbd>Enter</kbd><span>START</span></div>
+                <div class="key-item"><kbd>Shift</kbd><span>SELECT</span></div>
+                <div class="key-item"><kbd>&#9881; In-Screen</kbd><span>Remap / Saves</span></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Hover Preview Popover for Cartridge Shelf -->
+  <div id="hover-preview" class="hover-preview hidden" role="tooltip" aria-hidden="true">
+    <div class="hp-screen-wrap" id="hp-screen-wrap">
+      <div class="hp-screen-bar">
+        <span class="hp-dot"></span>
+        <span class="hp-screen-label">GAMEPLAY PREVIEW</span>
+        <span class="hp-counter" id="hp-counter">1 / 2</span>
+      </div>
+      <div class="hp-lcd">
+        <img id="hp-screenshot" src="" alt="Gameplay screenshot preview" />
+        <div class="hp-lcd-grid" aria-hidden="true"></div>
+      </div>
+      <div class="hp-dots" id="hp-dots" aria-hidden="true"></div>
+    </div>
+
+    <div class="hp-body">
+      <div class="hp-meta">
+        <span class="badge badge-genre" id="hp-genre">Arcade</span>
+        <span class="badge badge-year" id="hp-year">2026</span>
+        <span class="badge badge-status hidden" id="hp-status">In Development</span>
+      </div>
+      <h3 class="hp-title" id="hp-title">Game Title</h3>
+      <p class="hp-desc" id="hp-desc"></p>
+      <div class="hp-controls" id="hp-controls"></div>
+      <div class="hp-footer">&#9654; Click to play or download .GBC ROM</div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      Built for <strong>Tak's Pocket</strong> &bull; Made for ModRetro Chromatic &amp; Game Boy Color &bull; Powered by
+      <a href="https://emulatorjs.org/" target="_blank" rel="noopener noreferrer">EmulatorJS</a>
+    </p>
+  </footer>
+
+  <!-- Screenshot Zoom Lightbox -->
+  <div id="shot-lightbox" class="shot-lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+    <div class="shot-lightbox-card">
+      <button type="button" class="shot-lightbox-close" id="shot-lightbox-close" aria-label="Close preview">&times;</button>
+      <div class="shot-lightbox-lcd">
+        <img id="shot-lightbox-img" src="" alt="Zoomed gameplay screenshot" />
+      </div>
+      <div class="shot-lightbox-caption" id="shot-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
