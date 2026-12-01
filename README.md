@@ -7,7 +7,7 @@ A charming, zero-build static website for hosting and playing your own **Game Bo
 - **Built-in Game Boy Color Emulator**: Powered by [EmulatorJS](https://emulatorjs.org/) (`gambatte` RetroArch core for high GBC accuracy, audio, save states, `.sav` import/export, shaders, fast-forward, and in-screen key remapping).
 - **ModRetro Chromatic Handheld Shell**: Interactive on-screen D-Pad, A/B, Start/Select buttons, switchable Chromatic shell colorways (*Volt, Inferno, Wave, Bubblegum, Leaf, Midnight*), and a toggleable IPS pixel grid.
 - **Game Booklet**: Displays each game's description, developer notes, custom control guide, keyboard/gamepad legend, and a `.gbc` download button for real ModRetro hardware.
-- **Keyboard, Touch & Gamepad Support**: Play with Arrow Keys + X/Z (remappable via EmulatorJS settings), touch/click the handheld buttons, or plug in a USB/Bluetooth controller.
+- **Keyboard, Touch & Gamepad Support**: Play with Arrow Keys + Z/X (remappable via EmulatorJS settings), touch/click the handheld buttons, or plug in a USB/Bluetooth controller.
 - **Local ROM Tester**: Click **Load .GBC** in the header to test any local `.gb` or `.gbc` build without committing it first.
 - **GitHub Pages Ready**: 100% static HTML/CSS/JS with relative paths and `.nojekyll`.
 
