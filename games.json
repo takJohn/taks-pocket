@@ -67,6 +67,29 @@
     ]
   },
   {
+    "id": "last-crate",
+    "title": "LAST CRATE",
+    "tagline": "Clear the late shift, one crate at a time.",
+    "year": "2026",
+    "genre": "Puzzle",
+    "tags": ["Puzzle", "Sokoban"],
+    "shell": "leaf",
+    "cover": "./covers/last-crate-cover.jpg",
+    "screenshots": [
+      "./screenshots/last-crate-1.png",
+      "./screenshots/last-crate-2.png"
+    ],
+    "rom": "./roms/last-crate.gbc",
+    "description": "You play the porter on the late shift at a small warehouse. The last lorry of the night is due, the day crew have clocked off, and someone's left the crates wherever they could find a gap. Push every crate onto its marked loading spot so the driver can collect them!",
+    "notes": "",
+    "controls": [
+      { "button": "D-Pad", "action": "Move & Push Crates" },
+      { "button": "B", "action": "Undo Last Move" },
+      { "button": "SELECT", "action": "Restart Bay" },
+      { "button": "START", "action": "Start / Pause & Music, Restart" }
+    ]
+  },
+  {
     "id": "chromashift",
     "title": "CHROMASHIFT",
     "tagline": "Phase-shift colors mid-run to survive a high-speed neon gauntlet.",
