@@ -34,6 +34,7 @@
     cartSelect: document.getElementById('cart-select'),
     btnNextCart: document.getElementById('btn-next-cart'),
     btnShare: document.getElementById('btn-share'),
+    btnPostX: document.getElementById('btn-post-x'),
     btnReset: document.getElementById('btn-reset'),
     btnLcdGrid: document.getElementById('btn-lcd-grid'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
@@ -423,9 +424,21 @@
     els.bookletLeft.classList.toggle('hidden', isLocalRom);
     els.detailControlsSection.classList.toggle('hidden', isLocalRom);
     els.btnShare.classList.toggle('hidden', isLocalRom);
+    els.btnPostX.classList.toggle('hidden', isLocalRom);
     els.cartSwitcher.classList.toggle('hidden', isLocalRom || state.games.length <= 1);
     if (!isLocalRom && els.cartSelect) {
       els.cartSelect.value = game.id;
+    }
+    if (!isLocalRom && els.btnPostX) {
+      const isLocalHost =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.protocol === 'file:';
+      const gameUrl = isLocalHost
+        ? `https://takjohn.github.io/taks-pocket/#play/${encodeURIComponent(game.id)}`
+        : window.location.href;
+      const tweetText = `Just played ${game.title} on Tak's Pocket by @TakTheGreat! 🎮`;
+      els.btnPostX.href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(gameUrl)}`;
     }
 
     // Handheld cartridge ridge label

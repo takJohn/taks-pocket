@@ -319,6 +319,39 @@ body[data-shell="midnight"] .brand-gb-icon .gb-btn-fill {
   border-color: var(--ink);
 }
 
+.btn-x-handle {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 9px 14px;
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.btn-x-handle:hover {
+  background: #2f3340;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 var(--border);
+}
+
+.btn-post-x {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.btn-post-x:hover {
+  background: #2f3340;
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.x-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
 /* ==========================================================================
    Main Container & Shelf View
    ========================================================================== */

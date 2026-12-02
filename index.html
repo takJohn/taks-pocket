@@ -10,6 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./covers/chromix-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@TakTheGreat" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 44'%3E%3Cpath d='M5 2H27C28.7 2 30 3.3 30 5V33C30 38 26 42 21 42H5C3.3 42 2 40.7 2 39V5C2 3.3 3.3 2 5 2Z' fill='%23f5d800' stroke='%231b1d24' stroke-width='2.5'/%3E%3Crect x='5.5' y='6' width='21' height='17' rx='3' fill='%23171920'/%3E%3Crect x='8' y='8.5' width='16' height='12' rx='1.2' fill='%237be0a8'/%3E%3Ccircle cx='22.5' cy='31.5' r='2.3' fill='%231b1d24'/%3E%3Ccircle cx='25.5' cy='28.5' r='2.3' fill='%231b1d24'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,6 +65,19 @@
           <span>&#9654; Load .GBC</span>
           <input type="file" id="local-rom-input" accept=".gb,.gbc" hidden />
         </label>
+
+        <a
+          href="https://x.com/TakTheGreat"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-x-handle"
+          title="Follow @TakTheGreat on X"
+        >
+          <svg class="x-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>@TakTheGreat</span>
+        </a>
       </div>
     </div>
   </header>
@@ -111,6 +125,19 @@
           <button class="btn btn-tool" id="btn-share" title="Copy Direct Link to This Game">
             &#128279; Share
           </button>
+          <a
+            id="btn-post-x"
+            class="btn btn-tool btn-post-x"
+            href="https://x.com/intent/tweet"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Share your score or feedback on X"
+          >
+            <svg class="x-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>Post on X</span>
+          </a>
           <button class="btn btn-tool" id="btn-reset" title="Restart Cartridge">
             &#8635; Reset
           </button>
@@ -295,7 +322,8 @@
 
   <footer class="site-footer">
     <p>
-      Built for <strong>Tak's Pocket</strong> &bull; Made for ModRetro Chromatic &amp; Game Boy Color &bull; Powered by
+      Built by <a href="https://x.com/TakTheGreat" target="_blank" rel="noopener noreferrer">@TakTheGreat</a> &bull;
+      Made for ModRetro Chromatic &amp; Game Boy Color &bull; Powered by
       <a href="https://emulatorjs.org/" target="_blank" rel="noopener noreferrer">EmulatorJS</a>
     </p>
   </footer>
