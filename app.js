@@ -279,9 +279,9 @@
     els.hpTitle.textContent = game.title;
     els.hpDesc.textContent = game.description || game.tagline || '';
 
-    // Populate up to 3 quick control chips
+    // Populate up to 4 quick control chips
     els.hpControls.innerHTML = '';
-    const previewCtrls = (game.controls || []).slice(0, 3);
+    const previewCtrls = (game.controls || []).slice(0, 4);
     previewCtrls.forEach((c) => {
       const chip = document.createElement('span');
       chip.className = 'hp-ctrl-chip';

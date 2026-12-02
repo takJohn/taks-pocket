@@ -45,6 +45,28 @@
     ]
   },
   {
+    "id": "rocket-boy",
+    "title": "ROCKET BOY",
+    "tagline": "Master gravity and land across 12 lunar stages.",
+    "year": "2026",
+    "genre": "Arcade",
+    "tags": ["Arcade", "Physics"],
+    "shell": "midnight",
+    "cover": "./covers/rocket-boy-cover.jpg",
+    "screenshots": [
+      "./screenshots/rocket-boy-1.png",
+      "./screenshots/rocket-boy-2.png"
+    ],
+    "rom": "./roms/rocket-boy.gbc",
+    "description": "Pilot your pocket lander through narrow canyons, rocky ridges, and tight tunnels in this Game Boy Color lunar-landing challenge! Balance momentum, manage your fuel, and stick a gentle touchdown across 12 handcrafted stages.",
+    "notes": "",
+    "controls": [
+      { "button": "D-Pad", "action": "Rotate Rocket" },
+      { "button": "A", "action": "Hold to Thrust" },
+      { "button": "START", "action": "Start / Pause & Music, Restart" }
+    ]
+  },
+  {
     "id": "chromashift",
     "title": "CHROMASHIFT",
     "tagline": "Phase-shift colors mid-run to survive a high-speed neon gauntlet.",
@@ -64,7 +86,7 @@
     "controls": [
       { "button": "A", "action": "Jump (Hold for Higher)" },
       { "button": "B", "action": "Shift Phase (Crimson / Cyan)" },
-      { "button": "START", "action": "Start / Pause" },
+      { "button": "START", "action": "Start / Pause & Music" },
       { "button": "SELECT", "action": "Cycle Audio (All / SFX / Mute)" }
     ]
   }
