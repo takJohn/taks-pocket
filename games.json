@@ -26,8 +26,8 @@
     "title": "GOOD APPLE",
     "tagline": "Dash for golden apples, dodge rotten drops, and stomp sneaky orchard moles.",
     "year": "2026",
-    "genre": "Arcade",
-    "tags": ["Arcade", "Action"],
+    "genre": "Action",
+    "tags": ["Action", "Arcade"],
     "shell": "inferno",
     "cover": "./covers/good-apple-cover.jpg",
     "screenshots": [
@@ -49,8 +49,8 @@
     "title": "ROCKET BOY",
     "tagline": "Master gravity and land across 12 lunar stages.",
     "year": "2026",
-    "genre": "Arcade",
-    "tags": ["Arcade", "Physics"],
+    "genre": "Physics",
+    "tags": ["Physics", "Arcade"],
     "shell": "midnight",
     "cover": "./covers/rocket-boy-cover.jpg",
     "screenshots": [
