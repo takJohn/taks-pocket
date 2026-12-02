@@ -58,7 +58,7 @@
       "./screenshots/rocket-boy-2.png"
     ],
     "rom": "./roms/rocket-boy.gbc",
-    "description": "Pilot your pocket lander through narrow canyons, rocky ridges, and tight tunnels in this Game Boy Color lunar-landing challenge! Balance momentum, manage your fuel, and stick a gentle touchdown across 12 handcrafted stages.",
+    "description": "Pilot your pocket lander through narrow canyons, rocky ridges, and tight tunnels in this lunar-landing challenge! Balance momentum, manage your fuel, and stick a gentle touchdown across 12 handcrafted stages.",
     "notes": "",
     "controls": [
       { "button": "D-Pad", "action": "Rotate Rocket" },
