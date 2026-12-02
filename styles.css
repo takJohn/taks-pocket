@@ -560,6 +560,14 @@ body[data-shell="midnight"] .brand-gb-icon .gb-btn-fill {
   gap: 6px;
 }
 
+.cart-switcher .btn-tool {
+  font-size: 1.2rem;
+  line-height: 1;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+}
+
 .cart-select {
   appearance: none;
   -webkit-appearance: none;
