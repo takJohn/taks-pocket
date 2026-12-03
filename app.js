@@ -578,8 +578,12 @@
 
       if (msg.type === 'ejs-ready') {
         els.powerLed.classList.add('on');
+        if (els.emulatorFrame) {
+          els.emulatorFrame.focus();
+          els.emulatorFrame.contentWindow?.postMessage({ type: 'ejs-focus' }, '*');
+        }
         if (state.currentGame) {
-          showToast(`${state.currentGame.title} running! Click the screen for keyboard focus or hover for saves & settings.`);
+          showToast(`${state.currentGame.title} running! Use Arrow Keys + Z/X, or hover the screen for saves & settings.`);
         }
       } else if (msg.type === 'ejs-error') {
         els.powerLed.classList.remove('on');
@@ -629,6 +633,7 @@
     els.btnNextCart.addEventListener('click', () => stepCartridge(1));
     els.cartSelect.addEventListener('change', () => {
       if (els.cartSelect.value) {
+        els.cartSelect.blur();
         window.location.hash = `play/${encodeURIComponent(els.cartSelect.value)}`;
       }
     });
@@ -712,7 +717,15 @@
       handheldShell.addEventListener('selectstart', (e) => e.preventDefault());
     }
 
-    // Also mirror keyboard presses when parent window has focus
+    // Prevent arrow/space page scrolling while playing & forward keys if parent has focus
+    const PREVENT_SCROLL_KEYS = new Set([
+      'ArrowUp',
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+      'Space',
+    ]);
+
     const KEY_TO_GB = {
       ArrowUp: 'UP',
       ArrowDown: 'DOWN',
@@ -725,15 +738,36 @@
       ShiftRight: 'SELECT',
     };
 
+    const isFormFieldFocused = () => {
+      const tag = document.activeElement?.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    };
+
     window.addEventListener('keydown', (e) => {
-      if (!state.currentGame) return;
+      if (!state.currentGame || isFormFieldFocused()) return;
+      if (PREVENT_SCROLL_KEYS.has(e.code)) {
+        e.preventDefault();
+      }
       const btn = KEY_TO_GB[e.code];
-      if (btn && !e.repeat) setShellButtonPressed(btn, true);
+      if (btn && !e.repeat) {
+        setShellButtonPressed(btn, true);
+        els.emulatorFrame.contentWindow?.postMessage(
+          { type: 'gb-input', button: btn, pressed: true },
+          '*'
+        );
+      }
     });
 
     window.addEventListener('keyup', (e) => {
+      if (!state.currentGame || isFormFieldFocused()) return;
       const btn = KEY_TO_GB[e.code];
-      if (btn) setShellButtonPressed(btn, false);
+      if (btn) {
+        setShellButtonPressed(btn, false);
+        els.emulatorFrame.contentWindow?.postMessage(
+          { type: 'gb-input', button: btn, pressed: false },
+          '*'
+        );
+      }
     });
 
     window.addEventListener('blur', resetShellButtons);

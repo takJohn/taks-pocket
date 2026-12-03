@@ -113,7 +113,18 @@
         ShiftRight: 'SELECT',
       };
 
+      const PREVENT_SCROLL_KEYS = new Set([
+        'ArrowUp',
+        'ArrowDown',
+        'ArrowLeft',
+        'ArrowRight',
+        'Space',
+      ]);
+
       window.addEventListener('keydown', function (e) {
+        if (PREVENT_SCROLL_KEYS.has(e.code)) {
+          e.preventDefault();
+        }
         const btn = KEY_TO_GB[e.code];
         if (btn && !e.repeat) {
           window.parent.postMessage({ type: 'gb-key-state', button: btn, pressed: true }, '*');
