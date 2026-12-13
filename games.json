@@ -104,7 +104,7 @@
     ],
     "rom": "./roms/turbo-cab.gbc",
     "description": "Hit the streets in this fast-paced, top-down arcade taxi game. Pick up passengers, drift around corners and weave through traffic to deliver them to their destinations for cash and precious extra time. Master the city's shortcuts, rack up near-miss combos and earn that elusive S-class licence!",
-    "notes": "Features three game modes: Shift, Free Drive and Training. Personal best scores are saved automatically.",
+    "notes": "",
     "controls": [
       { "button": "D-Pad Left / Right", "action": "Steer" },
       { "button": "A", "action": "Accelerate" },
