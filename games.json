@@ -110,7 +110,6 @@
       { "button": "A", "action": "Accelerate" },
       { "button": "B", "action": "Brake / Reverse" },
       { "button": "A + B", "action": "Drift (while steering)" },
-      { "button": "B → A", "action": "Turbo Dash (tap)" },
       { "button": "SELECT", "action": "Camera Look-Ahead / Reset (Training)" },
       { "button": "START", "action": "Start / Pause / Resume" }
     ]
