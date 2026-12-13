@@ -13,7 +13,7 @@
       "./screenshots/chromix-2.png"
     ],
     "rom": "./roms/chromix.gbc",
-    "description": "Claim the arena one bold loop at a time! Venture out from your zone to paint a trail, close the loop to capture territory, and reach 75% to clear the stage. Slice across three distinct AI rivals for KOs, fire your Turbo Boost to escape danger, and chase high scores at 60 FPS with a 4-channel chiptune soundtrack—built for Game Boy Color and ModRetro Chromatic.",
+    "description": "Claim the arena one bold loop at a time! Venture out from your zone to paint a trail, close the loop to capture territory, and reach 75% to clear the stage. Slice across three distinct AI rivals for KOs, fire your Turbo Boost to escape danger, and chase high scores at 60 FPS with a 4-channel chiptune soundtrack.",
     "notes": "",
     "controls": [
       { "button": "D-Pad", "action": "Steer Painter" },
@@ -47,7 +47,7 @@
   {
     "id": "rocket-boy",
     "title": "ROCKET BOY",
-    "tagline": "Master gravity and land across 12 lunar stages.",
+    "tagline": "Thread narrow lunar canyons, manage fuel, and land across 12 stages.",
     "year": "2026",
     "genre": "Physics",
     "tags": ["Physics", "Arcade"],
@@ -106,12 +106,12 @@
     "description": "Hit the streets in this fast-paced, top-down arcade taxi game. Pick up passengers, drift around corners and weave through traffic to deliver them to their destinations for cash and precious extra time. Master the city's shortcuts, rack up near-miss combos and earn that elusive S-class licence!",
     "notes": "",
     "controls": [
-      { "button": "D-Pad Left / Right", "action": "Steer" },
+      { "button": "D-Pad", "action": "Steer Left / Right" },
       { "button": "A", "action": "Accelerate" },
       { "button": "B", "action": "Brake / Reverse" },
-      { "button": "A + B + Steer", "action": "Drift" },
-      { "button": "Tap B then A", "action": "Turbo Dash" },
-      { "button": "SELECT", "action": "Toggle Camera Look-Ahead / Reset in Training" },
+      { "button": "A + B", "action": "Drift (while steering)" },
+      { "button": "B → A", "action": "Turbo Dash (tap)" },
+      { "button": "SELECT", "action": "Camera Look-Ahead / Reset (Training)" },
       { "button": "START", "action": "Start / Pause / Resume" }
     ]
   },
