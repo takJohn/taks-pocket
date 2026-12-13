@@ -1,5 +1,7 @@
 # Tak's Pocket — ModRetro & Game Boy Color Website
 
+**Play live:** [https://takjohn.github.io/taks-pocket/](https://takjohn.github.io/taks-pocket/)
+
 A charming, zero-build static website for hosting and playing your own **Game Boy Color (`.gbc`) / Game Boy (`.gb`)** homebrew games made for the **ModRetro Chromatic** directly in the browser via GitHub Pages.
 
 ## Features
