@@ -90,6 +90,32 @@
     ]
   },
   {
+    "id": "turbo-cab",
+    "title": "TURBO CAB",
+    "tagline": "Pick up passengers, dodge traffic and race against the clock!",
+    "year": "2026",
+    "genre": "Racing",
+    "tags": ["Racing", "Arcade", "Driving"],
+    "shell": "volt",
+    "cover": "./covers/turbo-cab-cover.jpg",
+    "screenshots": [
+      "./screenshots/turbo-cab-1.png",
+      "./screenshots/turbo-cab-2.png"
+    ],
+    "rom": "./roms/turbo-cab.gbc",
+    "description": "Hit the streets in this fast-paced, top-down arcade taxi game. Pick up passengers, drift around corners and weave through traffic to deliver them to their destinations for cash and precious extra time. Master the city's shortcuts, rack up near-miss combos and earn that elusive S-class licence!",
+    "notes": "Features three game modes: Shift, Free Drive and Training. Personal best scores are saved automatically.",
+    "controls": [
+      { "button": "D-Pad Left / Right", "action": "Steer" },
+      { "button": "A", "action": "Accelerate" },
+      { "button": "B", "action": "Brake / Reverse" },
+      { "button": "A + B + Steer", "action": "Drift" },
+      { "button": "Tap B then A", "action": "Turbo Dash" },
+      { "button": "SELECT", "action": "Toggle Camera Look-Ahead / Reset in Training" },
+      { "button": "START", "action": "Start / Pause / Resume" }
+    ]
+  },
+  {
     "id": "chromashift",
     "title": "CHROMASHIFT",
     "tagline": "Phase-shift colors mid-run to survive a high-speed neon gauntlet.",
