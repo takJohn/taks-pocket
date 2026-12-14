@@ -86,6 +86,18 @@
   };
 
   const DEFAULT_TITLE = document.title;
+  const LIVE_SITE_BASE = 'https://takjohn.github.io/taks-pocket';
+
+  function getGameShareUrl(gameId) {
+    const isLocalHost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.protocol === 'file:';
+    if (isLocalHost) {
+      return `${LIVE_SITE_BASE}/play/${encodeURIComponent(gameId)}/`;
+    }
+    return new URL(`./play/${encodeURIComponent(gameId)}/`, window.location.href).href;
+  }
 
   // App State
   const state = {
@@ -430,13 +442,7 @@
       els.cartSelect.value = game.id;
     }
     if (!isLocalRom && els.btnPostX) {
-      const isLocalHost =
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1' ||
-        window.location.protocol === 'file:';
-      const gameUrl = isLocalHost
-        ? `https://takjohn.github.io/taks-pocket/#play/${encodeURIComponent(game.id)}`
-        : window.location.href;
+      const gameUrl = getGameShareUrl(game.id);
       const tweetText = `Just played ${game.title} on Tak's Pocket by @TakTheGreat! 🎮`;
       els.btnPostX.href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(gameUrl)}`;
     }
@@ -646,7 +652,7 @@
 
     els.btnShare.addEventListener('click', async () => {
       if (!state.currentGame) return;
-      const shareUrl = window.location.href;
+      const shareUrl = getGameShareUrl(state.currentGame.id);
       try {
         await navigator.clipboard.writeText(shareUrl);
         showToast(`Copied link to ${state.currentGame.title}!`);
